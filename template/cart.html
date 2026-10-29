@@ -1,0 +1,74 @@
+{% extends "njord_base.html" %}
+{% block title %}Your Cart | Njord{% endblock %}
+
+{% block content %}
+<section class="cart-page">
+    <a class="back-button" href="{% url 'product_list' %}">← Continue shopping</a>
+    <h1>Your Cart</h1>
+
+    {% if items %}
+    <div class="cart-layout">
+        <div class="cart-list">
+            {% for item in items %}
+            <article class="cart-row {% if item.unavailable %}is-unavailable{% endif %}">
+                <a href="{% url 'product_detail' item.product.pk %}">
+                    <img src="{{ item.product.image }}" alt="{{ item.product.name }}" loading="lazy">
+                </a>
+
+                <div class="cart-info">
+                    <a class="cart-name" href="{% url 'product_detail' item.product.pk %}">{{ item.product.name }}</a>
+                    <p class="cart-meta">{{ item.product.category.name }}</p>
+                    <p class="cart-price">₹{{ item.product.selling_price }}</p>
+                    {% if item.unavailable %}
+                        <p class="cart-warn">
+                            {% if item.product.quantity > 0 %}
+                                Only {{ item.product.quantity }} left. Reduce the quantity.
+                            {% else %}
+                                Out of stock. Please remove it.
+                            {% endif %}
+                        </p>
+                    {% endif %}
+                </div>
+
+                <form method="post" action="{% url 'cart_update' item.product.pk %}" class="cart-qty">
+                    {% csrf_token %}
+                    <input type="number" name="quantity" value="{{ item.quantity }}"
+                           min="1" max="{{ item.product.quantity }}" aria-label="Quantity">
+                    <button type="submit">Update</button>
+                </form>
+
+                <div class="cart-line">₹{{ item.line_total }}</div>
+
+                <form method="post" action="{% url 'cart_remove' item.product.pk %}">
+                    {% csrf_token %}
+                    <button type="submit" class="cart-remove" aria-label="Remove">✕</button>
+                </form>
+            </article>
+            {% endfor %}
+        </div>
+
+        <aside class="cart-summary">
+            <h2>Order summary</h2>
+            <div class="summary-row"><span>Items</span><span>{{ items|length }}</span></div>
+            <div class="summary-row total"><span>Total</span><span>₹{{ total }}</span></div>
+
+            <form method="post" action="{% url 'cart_checkout' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn-order" {% if has_unavailable %}disabled{% endif %}>
+                    Place Order
+                </button>
+            </form>
+            {% if has_unavailable %}
+                <p class="cart-warn">Fix the highlighted items to continue.</p>
+            {% endif %}
+        </aside>
+    </div>
+
+    {% else %}
+    <div class="empty-state">
+        <p>Your cart is empty.</p>
+        <a class="btn-order" href="{% url 'product_list' %}">Start shopping</a>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Njord | sign in</title>
+    <link rel="stylesheet" href="{% static 'css/sign_in & up.css' %}">
+</head>
+<body>
+    <a class="back-button" href="{% url 'home' %}">
+        ← Back to Home
+    </a>
+    <h1>Sign In</h1>
+    <hr>
+    <form method="post">
+        {% csrf_token %}
+        {% if messages %}
+            {% for message in messages %}
+                <p class="message {{ message.tags }}">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+        <br>
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required>
+        <br>
+        <button type="submit">Sign In</button>
+    </form>
+</body>
+</html>

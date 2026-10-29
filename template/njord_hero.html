@@ -1,0 +1,66 @@
+{% extends "njord_base.html" %}
+{% load static %}
+{% block title %}Njord | Home{% endblock %}
+
+{% block content %}
+    <div class="hero-section">
+        <div class="hero-content">
+            <h1>Glad to welcome you to Njord!</h1>
+            {% if messages %}
+                {% for i in messages %}
+                    <p class="message {{ i.tags }}">{{ i }}</p>
+                {% endfor %}
+            {% endif %}
+            <div class="quote-container">
+                <p id="nordic-quote" class="fade-text">Claim Njord’s gold, shape your destiny.</p>
+            </div>
+            <p class="hero-text">Set Sail / Pay the Toll</p>
+            <button class="btn-primary"><a class="btn-primary" href="{% url 'product_list' %}?offers=1">Get Started with offers</a></button>
+                <h2>Trending</h2>
+                <hr>
+                <div class="product-grid">
+                        {% for p in trending %}
+                            <a class="product-card" href="{% url 'product_detail' p.pk %}">
+                                {% if p.offer_percentage %}
+                                    <span class="offer-badge bounce">{{ p.offer_percentage }}% OFF</span>
+                                {% endif %}
+                                <img src="{{ p.image }}" alt="{{ p.name }}" loading="lazy">
+                                <h3>{{ p.name }}</h3>
+                                <p>₹{{ p.selling_price }}
+                                    {% if p.offer_percentage %}<del>₹{{ p.original_price }}</del>{% endif %}
+                                </p>
+                            </a>
+                        {% empty %}
+                            <p>No trending products right now.</p>
+                        {% endfor %}
+                    </div>
+
+                    <div style="text-align:center">
+                        <a class="btn-primary" href="{% url 'product_list' %}?offers=1">See more</a>
+                    </div>
+        </div>
+    </div>
+      <section class="home-categories">
+        <h2>Shop by Category</h2>
+        <hr>
+        <div class="product-grid">
+            {% for c in categories %}
+                <a class="category-card" href="{% url 'category' c.pk %}">
+                    {% if c.image %}
+                        <img src="{{ c.image.url }}" alt="{{ c.name }}" loading="lazy">
+                    {% endif %}
+                    <h3>{{ c.name }}</h3>
+                </a>
+            {% empty %}
+                <p>No categories available.</p>
+            {% endfor %}
+        </div>
+
+        <div style="text-align:center">
+            <a class="btn-primary" href="{% url 'categories' %}">See all categories</a>
+        </div>
+    </section>
+{% endblock %}
+{% block scripts %}
+    <script src="{% static 'script/hero.js' %}"></script>
+{% endblock %}

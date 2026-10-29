@@ -1,0 +1,50 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Njord | Contact</title>
+    <link rel="stylesheet" href="{% static 'css/sign_in & up.css' %}">
+</head>
+<body>
+    <a class="back-button" href="{% url 'home' %}">← Back to Home</a>
+    <h1>Send a Messenger</h1>
+    <hr>
+    <p class="auth-note">Questions about an order or a product? Send us a raven and we will reply soon.</p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p class="message {{ message.tags }}">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" value="{{ data.name }}" maxlength="100" required>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" value="{{ data.email }}" maxlength="100" required>
+
+        <label for="subject">Subject (optional):</label>
+        <input type="text" id="subject" name="subject" value="{{ data.subject }}" maxlength="150">
+
+        <label for="message">Message:</label>
+        <textarea id="message" name="message" rows="6" minlength="10" maxlength="2000" required>{{ data.message }}</textarea>
+
+        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <button type="submit">Send Message</button>
+    </form>
+
+    <script>
+        setTimeout(function () {
+            document.querySelectorAll(".message").forEach(function (m) {
+                m.style.transition = "opacity .6s";
+                m.style.opacity = "0";
+            });
+        }, 4000);
+    </script>
+</body>
+</html>

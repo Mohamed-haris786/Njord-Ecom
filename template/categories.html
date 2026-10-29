@@ -1,0 +1,48 @@
+{% extends "njord_base.html" %}
+{% block title %}Categories | Njord{% endblock %}
+
+{% block content %}
+<section class="cats-page">
+    <a class="back-button" href="{% url 'home' %}">← Back to Home</a>
+    <h1>Shop by Category</h1>
+
+    {% for c in page %}
+    <div class="cat-block">
+        <div class="cat-head">
+            <a class="cat-title" href="{% url 'category' c.pk %}">
+                {% if c.image %}<img class="cat-thumb" src="{{ c.image.url }}" alt="{{ c.name }}">{% endif %}
+                <h2>{{ c.name }}</h2>
+            </a>
+            <a class="cat-more" href="{% url 'category' c.pk %}">View all →</a>
+        </div>
+
+        <div class="h-row">
+            {% for p in c.preview %}
+            <a class="product-card" href="{% url 'product_detail' p.pk %}">
+                {% if p.offer_percentage %}<span class="offer-badge bounce">{{ p.offer_percentage }}% OFF</span>{% endif %}
+                <img src="{{ p.image }}" alt="{{ p.name }}" loading="lazy">
+                <h3>{{ p.name }}</h3>
+                <p>₹{{ p.selling_price }}</p>
+            </a>
+            {% empty %}
+                <p class="row-empty">No products in this category yet.</p>
+            {% endfor %}
+
+            {% if c.preview %}
+            <a class="see-all-card" href="{% url 'category' c.pk %}">See all<br>{{ c.name }} →</a>
+            {% endif %}
+        </div>
+    </div>
+    {% empty %}
+        <p class="row-empty">No categories available.</p>
+    {% endfor %}
+
+    {% if page.has_other_pages %}
+    <nav class="pager">
+        {% if page.has_previous %}<a href="?page={{ page.previous_page_number }}">← Prev</a>{% endif %}
+        <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+        {% if page.has_next %}<a href="?page={{ page.next_page_number }}">Next →</a>{% endif %}
+    </nav>
+    {% endif %}
+</section>
+{% endblock %}

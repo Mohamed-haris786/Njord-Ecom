@@ -1,0 +1,81 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.name }} | Njord</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<section class="product-detail">
+    <a href="{% url 'product_list' %}" class="back-button">
+        ← Back to Shop
+    </a>
+
+    <div class="product-detail-layout">
+        <img class="detail-image"
+             src="{{ product.image }}"
+             alt="{{ product.name }}">
+
+        <div class="detail-info">
+            <p>{{ product.category.name }}</p>
+            <h1>{{ product.name }}</h1>
+
+            <h2>₹{{ product.selling_price }}</h2>
+
+            {% if product.offer_percentage %}
+                <p>
+                    <del>${{ product.original_price }}</del>
+                    <span class="offer-badge">
+                        {{ product.offer_percentage }}% off
+                    </span>
+                </p>
+            {% endif %}
+
+            <p>{{ product.description }}</p>
+            <p>Vendor: {{ product.vendor }}</p>
+            <p>Product code: {{ product.product_code }}</p>
+                        <p>
+                {% if product.quantity > 0 %}
+                    In stock: {{ product.quantity }}
+                {% else %}
+                    Out of stock
+                {% endif %}
+            </p>
+
+            {% if customer %}
+                <div class="action-box">
+                    {% if product.quantity > 0 %}
+                    <form method="post" class="buy-form">
+                        {% csrf_token %}
+                        <label for="quantity">Quantity</label>
+                        <input id="quantity" type="number" name="quantity"
+                               value="1" min="1" max="{{ product.quantity }}">
+
+                        <div class="btn-row">
+                            <button type="submit" class="btn-cart"
+                                    formaction="{% url 'add_to_cart' product.pk %}">🛒 Add to Cart</button>
+                            <button type="submit" class="btn-order"
+                                    formaction="{% url 'order_now' product.pk %}">Order Now</button>
+                        </div>
+                    </form>
+                    {% endif %}
+
+                    <form method="post" action="{% url 'toggle_favorite' product.pk %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-fav {% if is_fav %}is-fav{% endif %}">
+                            {% if is_fav %}♥ Remove from Favourites{% else %}♡ Add to Favourites{% endif %}
+                        </button>
+                    </form>
+                </div>
+            {% else %}
+                <p class="login-hint">
+                    <a href="{% url 'signin' %}">Sign in</a> to add to cart, save favourites and order.
+                </p>
+            {% endif %}
+        </div>   <!-- detail-info -->
+    </div>       <!-- product-detail-layout -->
+</section>    
+</body>
+</html>

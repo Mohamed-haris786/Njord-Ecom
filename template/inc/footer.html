@@ -1,0 +1,79 @@
+<footer class="njord-footer">
+    <!-- Top Decorative Gold Border Accent -->
+    <div class="footer-gold-divider"></div>
+
+    <div class="footer-container">
+        <!-- Column 1: Brand & Saga -->
+        <div class="footer-col brand-col">
+            <h2 class="footer-logo">NJORD</h2>
+            <p class="footer-tagline">
+                Guardians of the northern trade winds. Delivering fine cargo, rare craftsmanship, and coastal luxury across all realms.
+            </p>
+            <div class="blessing-badge">
+                <span>⛵ Blessed by Njord’s Winds</span>
+            </div>
+        </div>
+
+        <!-- Column 2: Trading Ports (Categories) -->
+        <div class="footer-col">
+            <h3 class="footer-title">Trading Ports</h3>
+            <ul class="footer-links">
+                <li><a href="{% url 'product_list' %}">Freshly Docked Cargo</a></li>
+                <li><a href="{% url 'product_list' %}?offers=1">The Sovereign Collection</a></li>
+                <li><a href="{% url 'product_list' %}?category=ID1">Nordic Crafts &amp; Relics</a></li>
+                <li><a href="{% url 'product_list' %}?category=ID2">Rune-Forged Accessories</a></li>
+                <li><a href="{% url 'product_list' %}?category=ID3">Vault of Rarities</a></li>
+            </ul>
+        </div>
+
+        <!-- Column 3: Fleet Logistics (Customer Service) -->
+        <div class="footer-col">
+            <h3 class="footer-title">Fleet Logistics</h3>
+            <ul class="footer-links">
+                <li><a href="{% url 'orders' %}">Voyage Tracker</a></li>
+                <li><a href="{% url 'info_page' 'transit' %}">Transit &amp; Port Duties</a></li>
+                <li><a href="{% url 'info_page' 'refunds' %}">Returns &amp; Tributes (Refunds)</a></li>
+                <li><a href="{% url 'info_page' 'faq' %}">Merchant Guild FAQ</a></li>
+                <li><a href="{% url 'contact' %}">Send a Messenger (Contact)</a></li>
+            </ul>
+        </div>
+
+        <!-- Column 4: Merchant Guild (Newsletter Signup) -->
+        <div class="footer-col newsletter-col">
+            <h3 class="footer-title">Join the Merchant Guild</h3>
+            <p class="newsletter-desc">
+                Pledge your loyalty to receive dispatch notifications, secret trade deals, and early access to newly arrived vessels.
+            </p>
+            <form class="guild-form" onsubmit="event.preventDefault();">
+                <input type="email" placeholder="Enter your raven address (email)..." required>
+                <button type="submit" class="btn-guild">Pledge Loyalty</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Middle Bar: The Trade Realm Accreditation -->
+    <div class="footer-middle">
+        <div class="realm-stat">
+            <span class="stat-number">9 Realms</span>
+            <span class="stat-label">Worldwide Delivery</span>
+        </div>
+        <div class="realm-stat">
+            <span class="stat-number">100% Secure</span>
+            <span class="stat-label">Rune Encrypted Vault</span>
+        </div>
+        <div class="realm-stat">
+            <span class="stat-number">Swift Fleet</span>
+            <span class="stat-label">Express Wind Shipping</span>
+        </div>
+    </div>
+
+    <!-- Bottom Legal Bar -->
+    <div class="footer-bottom">
+        <p class="copyright">&copy; 2026 Njord E-Commerce. All Rights Reserved across Nine Realms.</p>
+        <ul class="legal-links">
+            <li><a href="#">Code of the Realm (Terms)</a></li>
+            <li><a href="#">Secrecy of the Guild (Privacy)</a></li>
+            <li><a href="#">Merchant Charter</a></li>
+        </ul>
+    </div>
+</footer>

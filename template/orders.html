@@ -1,0 +1,46 @@
+{% extends "njord_base.html" %}
+{% block title %}My Orders | Njord{% endblock %}
+{% block content %}
+<section class="orders-page">
+    <a class="back-button" href="{% url 'home' %}">← Back to Home</a>
+    <h1>My Orders</h1>
+
+    {% for o in orders %}
+    <article class="order-card">
+        <header>
+            <div>
+                <strong>Order #{{ o.pk }}</strong>
+                <span class="order-date">{{ o.created_at|date:"d M Y, h:i A" }}</span>
+            </div>
+            <span class="status-pill status-{{ o.status }}">{{ o.get_status_display }}</span>
+        </header>
+
+        <ul class="order-items">
+            {% for it in o.items.all %}
+            <li>
+                <a href="{% url 'product_detail' it.product.pk %}">{{ it.product.name }}</a>
+                <span>× {{ it.quantity }}</span>
+                <span>₹{{ it.price }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+
+        <footer>
+            <strong>Total: ₹{{ o.total }}</strong>
+            {% if o.status == "placed" %}
+            <form method="post" action="{% url 'order_cancel' o.pk %}"
+                  onsubmit="return confirm('Cancel this order?');">
+                {% csrf_token %}
+                <button type="submit" class="btn-fav">Cancel order</button>
+            </form>
+            {% endif %}
+        </footer>
+    </article>
+    {% empty %}
+    <div class="empty-state">
+        <p>You have not placed any orders yet.</p>
+        <a class="btn-order" href="{% url 'product_list' %}">Start shopping</a>
+    </div>
+    {% endfor %}
+</section>
+{% endblock %}

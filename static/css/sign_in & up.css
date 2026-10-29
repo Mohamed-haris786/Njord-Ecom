@@ -1,0 +1,201 @@
+:root {
+    --bg-deep: #070d1f;
+    --gold: #d4af37;
+    --frost: #e6edf7;
+    --accent: #38bdf8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 16px 56px;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    color: var(--frost);
+    background:
+        radial-gradient(1.5px 1.5px at 12% 18%, #fff, transparent),
+        radial-gradient(1px 1px at 28% 62%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 47% 30%, #cfe3ff, transparent),
+        radial-gradient(1px 1px at 63% 78%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 82% 22%, #fff, transparent),
+        radial-gradient(1px 1px at 91% 58%, #cfe3ff, transparent),
+        radial-gradient(ellipse at 80% 0%, rgba(56, 189, 248, .18), transparent 55%),
+        linear-gradient(180deg, #050a1a 0%, #0b1530 60%, #14234a 100%);
+    background-attachment: fixed;
+}
+
+.back-button {
+    align-self: flex-start;
+    max-width: 1100px;
+    padding: 8px 16px;
+    color: var(--gold);
+    text-decoration: none;
+    border: 1px solid rgba(212, 175, 55, .45);
+    border-radius: 999px;
+    background: rgba(7, 13, 31, .6);
+    transition: all .25s ease;
+}
+.back-button:hover {
+    color: var(--bg-deep);
+    background: var(--gold);
+}
+
+h1 {
+    margin: 36px 0 10px;
+    font-size: 2.2rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-shadow: 0 0 18px rgba(212, 175, 55, .35);
+}
+
+hr {
+    width: 100%;
+    max-width: 420px;
+    border: 0;
+    height: 1px;
+    margin: 0 0 22px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+/* flash messages */
+.message {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 0 14px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, .2);
+    background: rgba(56, 189, 248, .12);
+    font-size: .95rem;
+}
+.message.error   { background: rgba(239, 68, 68, .15);  border-color: rgba(239, 68, 68, .5);  color: #fecaca; }
+.message.success { background: rgba(34, 197, 94, .15);  border-color: rgba(34, 197, 94, .5);  color: #bbf7d0; }
+.message.warning { background: rgba(245, 158, 11, .15); border-color: rgba(245, 158, 11, .5); color: #fde68a; }
+
+/* form card */
+form {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 26px 24px;
+    border-radius: 16px;
+    border: 1px solid rgba(212, 175, 55, .35);
+    background: rgba(7, 13, 31, .72);
+    -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, .45);
+}
+form br { display: none; }
+
+label {
+    margin-top: 10px;
+    font-size: .9rem;
+    color: #aebbd4;
+}
+
+input {
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, .22);
+    background: rgba(255, 255, 255, .06);
+    color: var(--frost);
+    font-size: 1rem;
+    outline: none;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, .25);
+}
+
+button[type="submit"] {
+    margin-top: 20px;
+    padding: 12px;
+    border: 0;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #171914;
+    background: linear-gradient(135deg, #e6c870, var(--gold));
+    cursor: pointer;
+    transition: transform .15s ease, box-shadow .2s ease;
+}
+button[type="submit"]:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(212, 175, 55, .35);
+}
+
+@media (max-width: 480px) {
+    h1 { font-size: 1.7rem; margin-top: 28px; }
+    form { padding: 20px 16px; }
+}
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--nordic-gold, #D4AF37) var(--bg-fjord, #0B192C);
+}
+
+/* Chrome, Edge, Safari, and WebKit Browsers */
+::-webkit-scrollbar {
+    width: 10px;  /* Width of vertical scrollbar */
+    height: 10px; /* Height of horizontal (side) scrollbar */
+}
+
+/* Track (The background layer) */
+::-webkit-scrollbar-track {
+    background: #050B14; /* Dark Fjord black/midnight blue */
+    border-left: 1px solid rgba(212, 175, 55, 0.1); /* Subtle gold seam */
+}
+
+/* Thumb (The moving handle) */
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #D4AF37 0%, #AA820A 100%); /* Gold gradient */
+    border-radius: 5px;
+    border: 2px solid #050B14; /* Padding around thumb */
+}
+
+/* Hover State */
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #F3C653 0%, #D4AF37 100%); /* Bright gold highlight */
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.5); /* Glowing rune effect */
+}
+
+/* Corner where horizontal and vertical scrollbars meet */
+::-webkit-scrollbar-corner {
+    background: #050B14;
+}
+textarea {
+    width: 100%;
+    min-height: 140px;
+    padding: 11px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, .22);
+    background: rgba(255, 255, 255, .06);
+    color: var(--frost);
+    font: inherit;
+    resize: vertical;
+    outline: none;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, .25);
+}
+
+.auth-note {
+    max-width: 420px;
+    margin: 0 0 18px;
+    text-align: center;
+    color: #aebbd4;
+    font-size: .95rem;
+}
+
+.hp { position: absolute; left: -9999px; opacity: 0; height: 0; width: 0; }

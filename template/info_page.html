@@ -1,0 +1,9 @@
+{% extends "njord_base.html" %}
+{% block title %}{{ title }} | Njord{% endblock %}
+{% block content %}
+<section class="info-page">
+    <a class="back-button" href="{% url 'home' %}">← Back to Home</a>
+    <h1>{{ title }}</h1>
+    <p>{{ body }}</p>
+</section>
+{% endblock %}

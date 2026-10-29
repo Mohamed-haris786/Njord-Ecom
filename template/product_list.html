@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop | Njord</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<section class="shop-page">
+    <a class="back-button" href="{% url 'home' %}">← Back to Home</a>
+    <h1>Explore the Collection</h1>
+
+    <form method="get" class="shop-filters">
+        <input type="search" name="q"
+               value="{{ query }}"
+               placeholder="Search products...">
+
+        <select name="category">
+            <option value="">All categories</option>
+            {% for c in categories %}
+                <option value="{{ c.pk }}"
+                    {% if selected_category == c.pk|stringformat:"s" %}
+                        selected
+                    {% endif %}>
+                    {{ c.name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label>
+            <input type="checkbox" name="offers" value="1"
+                {% if offers == "1" %}checked{% endif %}>
+            Offers only
+        </label>
+
+        <button type="submit">Apply</button>
+    </form>
+    <div class="product-grid">
+        {% for p in products %}
+            <a class="product-card"
+               href="{% url 'product_detail' p.pk %}">
+                <img src="{{ p.image }}" alt="{{ p.name }}"
+                     loading="lazy">
+                <h3>{{ p.name }}</h3>
+                <p>${{ p.selling_price }}{% if p.offer_percentage %}<del>${{ p.original_price }}</del>{% endif %}</p>
+                {% if p.offer_percentage %}
+                    <span class="offer-badge">
+                        {{ p.offer_percentage }}% off
+                    </span>
+                {% endif %}
+            </a>
+        {% empty %}
+            <p>No matching products found.</p>
+        {% endfor %}
+    </div>
+</section>    
+</body>
+</html>

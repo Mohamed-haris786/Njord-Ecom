@@ -1,0 +1,49 @@
+{% extends "njord_base.html" %}
+{% block title %}Favourites | Njord{% endblock %}
+
+{% block content %}
+<section class="fav-page">
+    <a class="back-button" href="{% url 'product_list' %}">← Back to Shop</a>
+    <h1>Your Favourites</h1>
+
+    {% if favs %}
+    <div class="product-grid">
+        {% for f in favs %}
+        <div class="product-card fav-card">
+            <a href="{% url 'product_detail' f.product.pk %}" class="fav-link">
+                <img src="{{ f.product.image }}" alt="{{ f.product.name }}" loading="lazy">
+                <h3>{{ f.product.name }}</h3>
+                <p>₹{{ f.product.selling_price }}
+                    {% if f.product.offer_percentage %}<del>₹{{ f.product.original_price }}</del>{% endif %}
+                </p>
+            </a>
+
+            <div class="fav-actions">
+                {% if f.product.quantity > 0 %}
+                <form method="post" action="{% url 'add_to_cart' f.product.pk %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="quantity" value="1">
+                    <input type="hidden" name="next" value="{{ request.path }}">
+                    <button type="submit" class="btn-cart">🛒 Add to Cart</button>
+                </form>
+                {% else %}
+                    <span class="out-tag">Out of stock</span>
+                {% endif %}
+
+                <form method="post" action="{% url 'toggle_favorite' f.product.pk %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{{ request.path }}">
+                    <button type="submit" class="btn-fav is-fav">♥ Remove</button>
+                </form>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <p>No favourites yet. Tap ♡ on a product to save it here.</p>
+        <a class="btn-order" href="{% url 'product_list' %}">Browse products</a>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

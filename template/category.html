@@ -1,0 +1,40 @@
+{% extends "njord_base.html" %}
+{% block title %}{{ category.name }} | Njord{% endblock %}
+
+{% block content %}
+<section class="cat-page">
+    <a class="back-button" href="{% url 'categories' %}">← Back to Categories</a>
+
+    <header class="cat-hero">
+        {% if category.image %}<img src="{{ category.image.url }}" alt="{{ category.name }}">{% endif %}
+        <div>
+            <h1>{{ category.name }}</h1>
+            <p>{{ category.description }}</p>
+            <span class="cat-count">{{ page.paginator.count }} products</span>
+        </div>
+    </header>
+
+    <div class="product-grid">
+        {% for p in page %}
+        <a class="product-card" href="{% url 'product_detail' p.pk %}">
+            {% if p.offer_percentage %}<span class="offer-badge bounce">{{ p.offer_percentage }}% OFF</span>{% endif %}
+            <img src="{{ p.image }}" alt="{{ p.name }}" loading="lazy">
+            <h3>{{ p.name }}</h3>
+            <p>₹{{ p.selling_price }}
+                {% if p.offer_percentage %}<del>₹{{ p.original_price }}</del>{% endif %}
+            </p>
+        </a>
+        {% empty %}
+            <p class="row-empty">No products in this category yet.</p>
+        {% endfor %}
+    </div>
+
+    {% if page.has_other_pages %}
+    <nav class="pager">
+        {% if page.has_previous %}<a href="?page={{ page.previous_page_number }}">← Prev</a>{% endif %}
+        <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+        {% if page.has_next %}<a href="?page={{ page.next_page_number }}">Next →</a>{% endif %}
+    </nav>
+    {% endif %}
+</section>
+{% endblock %}
