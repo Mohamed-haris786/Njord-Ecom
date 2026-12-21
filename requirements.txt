@@ -2,6 +2,7 @@ asgiref==3.12.1
 Django==4.2.30
 django-jazzmin==3.0.5
 PyMySQL>=1.1
+psycopg[binary]>=3.2
 pillow==13.0.0
 sqlparse==0.6.0
 tzdata==2026.5
