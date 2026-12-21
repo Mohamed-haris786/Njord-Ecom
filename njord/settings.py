@@ -109,6 +109,13 @@ DATABASES = {
     }
 }
 
+# Production: a single DATABASE_URL overrides the settings above.
+# Works with Aiven MySQL, Render Postgres, PlanetScale, Railway, etc.
+_database_url = os.environ.get('DATABASE_URL')
+if _database_url:
+    import dj_database_url
+    DATABASES['default'] = dj_database_url.parse(_database_url, conn_max_age=600)
+
 
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
