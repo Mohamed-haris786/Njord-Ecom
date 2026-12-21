@@ -3,6 +3,7 @@ services:
     name: njord-ecom
     runtime: python
     plan: free
+    region: singapore
     buildCommand: "pip install -r requirements.txt && python manage.py collectstatic --noinput"
     startCommand: "python manage.py migrate --noinput && gunicorn njord.wsgi --log-file -"
     envVars:
